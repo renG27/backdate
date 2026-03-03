@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<!-- Copyright 2021 OpenSynergy Indonesia
+     Copyright 2021 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <data>
+        <record id="stock_picking_view_form" model="ir.ui.view">
+            <field name="name">stock.picking.form.backdating</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//group/field[@name='date_deadline']" position="after">
+                                       <label for="date_backdating"/>
+    
+                <div class="o_row">
+                    <field name="date_backdating" readonly="0"/>
+                    
+                    <button name="action_update_date_done" 
+                            type="object" 
+                            icon="fa-refresh" 
+                            class="btn-link"
+                            confirm="Are you sure you want to change the effective date for this done transfer?"
+                            help="Update Date Done with this value"/>
+                </div>
+                </xpath>
+                <!-- <xpath
+                    expr="//field[@name='move_ids_without_package']/tree/field[@name='product_id']"
+                    position="after"
+                >
+                    <field name="date_backdating" />
+                </xpath> -->
+            </field>
+        </record>
+    </data>
+</odoo>
